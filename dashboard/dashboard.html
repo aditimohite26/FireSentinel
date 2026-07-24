@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>
+Firefighter Mission Dashboard
+</title>
+
+
+<style>
+
+body{
+    font-family:Arial;
+    background:#111;
+    color:white;
+    padding:20px;
+}
+
+
+h1{
+    text-align:center;
+}
+
+
+.card{
+
+    background:#222;
+    padding:20px;
+    margin:10px;
+    border-radius:12px;
+    display:inline-block;
+    min-width:170px;
+    text-align:center;
+
+}
+
+
+table{
+
+    width:100%;
+    background:#222;
+    border-collapse:collapse;
+    margin-bottom:30px;
+
+}
+
+
+th,td{
+
+    padding:10px;
+    border:1px solid #444;
+    text-align:center;
+
+}
+
+
+.high{
+
+    color:red;
+    font-weight:bold;
+
+}
+
+
+.medium{
+
+    color:orange;
+    font-weight:bold;
+
+}
+
+
+.low{
+
+    color:#00ff66;
+    font-weight:bold;
+
+}
+
+
+.completed{
+
+    color:#00ff99;
+    font-weight:bold;
+
+}
+
+
+.evacuated{
+
+    color:red;
+    font-weight:bold;
+
+}
+
+
+.returning{
+
+    color:#00ccff;
+    font-weight:bold;
+
+}
+
+
+.sensor{
+
+    color:#00ffff;
+
+}
+
+
+</style>
+
+
+</head>
+
+
+<body>
+
+
+<h1>
+🚒 Firefighter Mission Dashboard
+</h1>
+
+
+
+<div class="card">
+<h3>Mission Status</h3>
+<h1 id="missionStatus">-</h1>
+</div>
+
+
+<div class="card">
+<h3>Total Firefighters</h3>
+<h1 id="total">0</h1>
+</div>
+
+
+<div class="card">
+<h3>Active</h3>
+<h1 id="active">0</h1>
+</div>
+
+
+<div class="card">
+<h3>Returning</h3>
+<h1 id="returning">0</h1>
+</div>
+
+
+<div class="card">
+<h3>Completed</h3>
+<h1 id="completed">0</h1>
+</div>
+
+
+<div class="card">
+<h3>Evacuated</h3>
+<h1 id="evacuated">0</h1>
+</div>
+
+
+<div class="card">
+<h3>Highest Risk</h3>
+<h1 id="risk">0</h1>
+</div>
+
+
+
+
+<h2>
+🔥 Live Firefighter Sensor Data
+</h2>
+
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+<th>Location</th>
+<th>Status</th>
+<th>❤️ Heart Rate</th>
+<th>🫁 SpO₂</th>
+<th>🌡 Temperature</th>
+<th>☁ CO</th>
+<th>💨 Smoke</th>
+<th>Air Tank</th>
+<th>Event</th>
+<th>Risk</th>
+
+</tr>
+
+</thead>
+
+
+<tbody id="statusTable">
+
+</tbody>
+
+
+</table>
+
+
+
+
+<h2>
+📜 Mission History
+</h2>
+
+
+<table>
+
+
+<thead>
+
+<tr>
+
+<th>Mission ID</th>
+<th>Status</th>
+<th>Completed</th>
+<th>Returning</th>
+<th>Evacuated</th>
+<th>Progress</th>
+<th>Highest Risk</th>
+
+</tr>
+
+
+</thead>
+
+
+<tbody id="missionTable">
+
+</tbody>
+
+
+</table>
+
+
+
+
+
+<script>
+
+
+const API =
+"https://z6y6y135c7.execute-api.us-east-1.amazonaws.com";
+
+
+
+
+
+async function loadDashboard(){
+
+
+try{
+
+
+const statusResponse =
+await fetch(API + "/status");
+
+
+const status =
+await statusResponse.json();
+
+
+
+
+
+const missionResponse =
+await fetch(API + "/missions");
+
+
+const missions =
+await missionResponse.json();
+
+
+
+
+
+// ============================
+// LATEST MISSION
+// ============================
+
+
+const latest =
+missions
+.filter(m =>
+    m.mission_id &&
+    m.mission_id.startsWith("MISSION_")
+)
+.sort(
+(a,b)=>
+b.mission_id.localeCompare(a.mission_id)
+)[0];
+
+
+
+
+
+// ============================
+// SUMMARY CARDS
+// FROM LIVE STATUS
+// ============================
+
+
+if(latest){
+
+
+document.getElementById("missionStatus").innerHTML =
+latest.mission_status ?? "ACTIVE";
+
+
+document.getElementById("total").innerHTML =
+status.length;
+
+
+
+let activeCount =
+status.filter(
+f=>f.mission_status==="ACTIVE"
+).length;
+
+
+
+let returningCount =
+status.filter(
+f=>f.mission_status==="RETURNING"
+).length;
+
+
+
+let completedCount =
+status.filter(
+f=>f.mission_status==="MISSION_COMPLETED"
+).length;
+
+
+
+let evacuatedCount =
+status.filter(
+f=>f.mission_status==="EVACUATED"
+).length;
+
+
+
+
+document.getElementById("active").innerHTML =
+activeCount;
+
+
+document.getElementById("returning").innerHTML =
+returningCount;
+
+
+document.getElementById("completed").innerHTML =
+completedCount;
+
+
+document.getElementById("evacuated").innerHTML =
+evacuatedCount;
+
+
+
+document.getElementById("risk").innerHTML =
+`${latest.highest_risk ?? "-"} (${latest.highest_score ?? 0})`;
+
+
+
+}
+
+
+
+
+
+
+// ============================
+// SENSOR TABLE
+// ============================
+
+
+let rows="";
+
+
+
+status.forEach(f=>{
+
+
+let riskClass="low";
+
+
+if(f.risk_score>=80)
+
+riskClass="high";
+
+
+else if(f.risk_score>=50)
+
+riskClass="medium";
+
+
+
+
+let statusClass="";
+
+
+if(f.mission_status==="MISSION_COMPLETED")
+
+statusClass="completed";
+
+
+else if(f.mission_status==="EVACUATED")
+
+statusClass="evacuated";
+
+
+else if(f.mission_status==="RETURNING")
+
+statusClass="returning";
+
+
+
+
+rows += `
+
+
+<tr>
+
+<td>${f.firefighter_id}</td>
+
+<td>${f.location}</td>
+
+
+<td class="${statusClass}">
+${f.mission_status}
+</td>
+
+
+<td>
+${f.heart_rate ?? "-"}
+</td>
+
+
+<td class="sensor">
+${f.spo2 ?? "-"}%
+</td>
+
+
+<td class="sensor">
+${f.body_temperature ?? "-"}
+</td>
+
+
+<td class="sensor">
+${f.co ?? "-"}
+</td>
+
+
+<td class="sensor">
+${f.smoke_density ?? "-"}
+</td>
+
+
+<td>
+${f.air_tank ?? "-"}%
+</td>
+
+
+<td>
+${f.event ?? "-"}
+</td>
+
+
+<td class="${riskClass}">
+${f.risk_score ?? 0}
+</td>
+
+
+</tr>
+
+
+`;
+
+
+
+});
+
+
+document.getElementById("statusTable").innerHTML =
+rows;
+
+
+
+
+
+
+
+// ============================
+// MISSION HISTORY
+// ============================
+
+
+let missionRows="";
+
+
+
+missions
+.filter(m =>
+    m.mission_id &&
+    m.mission_id.startsWith("MISSION_")
+)
+.slice(0,10)
+.forEach(m=>{
+
+
+missionRows += `
+
+
+<tr>
+
+
+<td>
+${m.mission_id}
+</td>
+
+
+<td>
+${m.mission_status ?? "-"}
+</td>
+
+
+<td>
+${m.completed ?? 0}
+</td>
+
+
+<td>
+${m.returning ?? 0}
+</td>
+
+
+<td>
+${m.evacuated ?? 0}
+</td>
+
+
+<td>
+${m.completion_percentage ?? 0}%
+</td>
+
+
+<td>
+${m.highest_risk ?? "-"}
+</td>
+
+
+</tr>
+
+
+`;
+
+
+
+});
+
+
+document.getElementById("missionTable").innerHTML =
+missionRows;
+
+
+
+}
+
+
+
+catch(error){
+
+console.log(
+"Dashboard Error:",
+error
+);
+
+}
+
+
+}
+
+
+
+
+
+loadDashboard();
+
+
+setInterval(
+loadDashboard,
+2000
+);
+
+
+
+</script>
+
+
+</body>
+
+</html>
