@@ -284,11 +284,6 @@ await missionResponse.json();
 
 
 
-// ============================
-// LATEST MISSION
-// ============================
-
-
 const latest =
 missions
 .filter(m =>
@@ -301,13 +296,6 @@ b.mission_id.localeCompare(a.mission_id)
 )[0];
 
 
-
-
-
-// ============================
-// SUMMARY CARDS
-// FROM LIVE STATUS
-// ============================
 
 
 if(latest){

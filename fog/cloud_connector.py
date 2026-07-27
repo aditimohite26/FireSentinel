@@ -1,9 +1,7 @@
 import requests
 
 
-# =====================================================
-# AWS API GATEWAY URL
-# =====================================================
+
 
 MISSION_URL = (
     "https://z6y6y135c7.execute-api.us-east-1.amazonaws.com/mission"
@@ -16,20 +14,13 @@ STATUS_URL = (
 
 
 
-# =====================================================
-# SNS NOTIFICATION CONFIGURATION
-# =====================================================
-
-# This will connect to your SNS Lambda endpoint later
-# Keep placeholder until SNS API is created
 
 SNS_URL = None
 
 
 
-# =====================================================
 # SEND FIREFIGHTER STATUS
-# =====================================================
+
 
 def send_status(data):
 
@@ -69,10 +60,8 @@ def send_status(data):
         )
 
 
-
-# =====================================================
 # SEND MISSION SUMMARY
-# =====================================================
+
 
 def send_summary(summary):
 
@@ -112,9 +101,8 @@ def send_summary(summary):
 
 
 
-# =====================================================
 # SEND FINAL MISSION NOTIFICATION
-# =====================================================
+
 
 def send_notification(summary):
 
@@ -152,10 +140,7 @@ def send_notification(summary):
     print("=" * 60)
 
 
-
-    # ---------------------------------
-    # Future AWS SNS API call
-    # ---------------------------------
+    
 
     if SNS_URL:
 

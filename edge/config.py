@@ -1,21 +1,11 @@
-# ==========================================
-# FOG NODE CONFIGURATION
-# ==========================================
+
 
 FOG_URL = "http://127.0.0.1:5001/receive"
 
 
-# ==========================================
-# SENSOR COLLECTION INTERVAL (SECONDS)
-# ==========================================
 
 SENSOR_INTERVAL = 5
 
-
-# ==========================================
-# BUILDING ENVIRONMENT
-# Each location has different hazard levels
-# ==========================================
 
 BUILDING = {
 

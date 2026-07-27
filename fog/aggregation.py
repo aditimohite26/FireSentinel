@@ -1,6 +1,3 @@
-# ==========================================
-# FOG FIREGROUND AGGREGATION
-# ==========================================
 
 
 def create_summary(firefighters):
@@ -56,9 +53,7 @@ def create_summary(firefighters):
 
 
 
-        # ---------------------------------
-        # Count Mission States
-        # ---------------------------------
+    
 
 
         if status == "MISSION_COMPLETED":
@@ -98,9 +93,6 @@ def create_summary(firefighters):
 
 
 
-        # ---------------------------------
-        # Critical Firefighters
-        # ---------------------------------
 
 
         if (
@@ -137,9 +129,6 @@ def create_summary(firefighters):
 
 
 
-    # ---------------------------------
-    # Mission Completion Percentage
-    # ---------------------------------
 
 
     total = summary["total_firefighters"]
@@ -170,9 +159,6 @@ def create_summary(firefighters):
 
 
 
-    # ---------------------------------
-    # Mission Status
-    # ---------------------------------
 
 
     if finished == total:

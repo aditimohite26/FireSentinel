@@ -1,38 +1,37 @@
 import random
 
 
-# =====================================================
 # SENSOR SIMULATOR
-# =====================================================
+
 
 def generate_sensor_data(firefighter, environment):
 
     co = environment["co"]
     smoke = environment["smoke"]
 
-    # ---------------------------------
+
     # Heart Rate
     # Increases with hazard level
-    # ---------------------------------
+
 
     heart_rate = random.randint(
         90 + co,
         120 + co
     )
 
-    # ---------------------------------
+
     # SpO2
     # Decreases as smoke increases
-    # ---------------------------------
+
 
     spo2 = random.randint(
         max(85, 100 - smoke // 5),
         100
     )
 
-    # ---------------------------------
+ 
     # Body Temperature
-    # ---------------------------------
+   
 
     body_temperature = round(
         random.uniform(
@@ -42,18 +41,18 @@ def generate_sensor_data(firefighter, environment):
         1
     )
 
-    # ---------------------------------
+ 
     # Air Tank
-    # ---------------------------------
+
 
     air_tank = random.randint(
         20,
         100
     )
 
-    # ---------------------------------
+
     # Movement
-    # ---------------------------------
+
 
     if firefighter.condition == "INJURED":
 
@@ -80,9 +79,9 @@ def generate_sensor_data(firefighter, environment):
         if movement == "Fall Detected":
             firefighter.condition = "INJURED"
 
-    # ---------------------------------
+
     # Return Sensor Packet
-    # ---------------------------------
+
 
     return {
 

@@ -1,9 +1,5 @@
 from datetime import datetime
 
-# =====================================================
-# Adaptive Transmission Intervals (seconds)
-# =====================================================
-
 TRANSMISSION_INTERVALS = {
 
     "SAFE": 10,
@@ -14,10 +10,6 @@ TRANSMISSION_INTERVALS = {
 
 }
 
-
-# =====================================================
-# Decide Whether to Send Data
-# =====================================================
 
 def should_send(firefighter, status):
 
@@ -30,18 +22,12 @@ def should_send(firefighter, status):
     return elapsed >= interval
 
 
-# =====================================================
-# Update Last Transmission Time
-# =====================================================
 
 def update_send_time(firefighter):
 
     firefighter.last_sent = datetime.now()
 
 
-# =====================================================
-# Create Packet Sent to Fog
-# =====================================================
 
 def create_packet(firefighter, sensor_data, risk_result):
 

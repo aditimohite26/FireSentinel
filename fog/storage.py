@@ -1,16 +1,10 @@
 from datetime import datetime
 
 
-# ==========================================
-# Cloud Storage Simulation
-# ==========================================
 
 mission_history = []
 
 
-# ==========================================
-# Store Fog Summary
-# ==========================================
 
 def store_summary(data):
 
@@ -36,11 +30,6 @@ def store_summary(data):
         "Stored mission summary"
     )
 
-
-
-# ==========================================
-# Retrieve History
-# ==========================================
 
 def get_history():
 

@@ -3,7 +3,7 @@ from datetime import datetime
 
 class Firefighter:
 
-    # Mission states
+    
     ACTIVE = "ACTIVE"
     RETURNING = "RETURNING"
     MISSION_COMPLETED = "MISSION_COMPLETED"
@@ -18,46 +18,38 @@ class Firefighter:
         self.id = firefighter_id
         self.role = role
 
-        # Original mission path
         self.forward_path = path
 
-        # Return path excluding duplicate final location
+        
         self.return_path = list(
             reversed(path[:-1])
         )
 
-        # Current movement path
+       
         self.path = self.forward_path
 
-        # Position index
+       
         self.position = 0
 
 
-        # Mission tracking
         self.returning = False
         self.objective_completed = False
 
 
-        # Current status
         self.mission_status = self.ACTIVE
 
 
-        # Health condition
         self.condition = "NORMAL"
 
 
-        # Latest event
         self.event = None
 
 
-        # Transmission control
+        
         self.last_sent = datetime.min
 
 
 
-    # ---------------------------------
-    # Current Location
-    # ---------------------------------
 
     def current_zone(self):
 
@@ -65,14 +57,10 @@ class Firefighter:
 
 
 
-    # ---------------------------------
-    # Move Through Mission
-    # ---------------------------------
-
     def move(self):
 
 
-        # Cannot move after final states
+      
         if self.mission_status in [
             self.MISSION_COMPLETED,
             self.EVACUATED
@@ -81,9 +69,6 @@ class Firefighter:
 
 
 
-        # -----------------------------
-        # Forward Mission
-        # -----------------------------
 
         if not self.returning:
 
@@ -124,9 +109,6 @@ class Firefighter:
 
 
 
-        # -----------------------------
-        # Returning Mission
-        # -----------------------------
 
         if self.position < len(self.path)-1:
 
@@ -146,9 +128,6 @@ class Firefighter:
 
 
 
-    # ---------------------------------
-    # Complete Mission
-    # ---------------------------------
 
     def complete_mission(self):
 
@@ -160,9 +139,6 @@ class Firefighter:
 
 
 
-    # ---------------------------------
-    # Detect Fall
-    # ---------------------------------
 
     def detect_fall(self):
 
@@ -179,9 +155,6 @@ class Firefighter:
 
 
 
-    # ---------------------------------
-    # Start Evacuation
-    # ---------------------------------
 
     def start_evacuation(self):
 
@@ -196,9 +169,6 @@ class Firefighter:
 
 
 
-    # ---------------------------------
-    # Complete Evacuation
-    # ---------------------------------
 
     def evacuate(self):
 
@@ -215,10 +185,6 @@ class Firefighter:
 
 
 
-    # ---------------------------------
-    # Active Check
-    # ---------------------------------
-
     def is_active(self):
 
         return self.mission_status in [
@@ -232,29 +198,17 @@ class Firefighter:
 
 
 
-    # ---------------------------------
-    # Completed Check
-    # ---------------------------------
-
     def is_completed(self):
 
         return self.mission_status == self.MISSION_COMPLETED
 
 
 
-    # ---------------------------------
-    # Evacuated Check
-    # ---------------------------------
-
     def is_evacuated(self):
 
         return self.mission_status == self.EVACUATED
 
 
-
-    # ---------------------------------
-    # Firefighter Information
-    # ---------------------------------
 
     def __str__(self):
 

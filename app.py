@@ -2,9 +2,8 @@ import time
 import random
 
 
-# =====================================================
 # BUILDING ENVIRONMENT SIMULATION
-# =====================================================
+
 
 building = {
 
@@ -34,9 +33,6 @@ building = {
 }
 
 
-# =====================================================
-# FIREFIGHTER CLASS
-# =====================================================
 
 class Firefighter:
 
@@ -59,28 +55,25 @@ class Firefighter:
 
 
 
-# =====================================================
-# SENSOR SIMULATOR (EDGE DEVICE)
-# =====================================================
+
 
 def generate_sensor_data(zone, environment):
 
 
-    # Heart rate increases with CO exposure
     heart_rate = random.randint(
         90 + environment["co"],
         120 + environment["co"]
     )
 
 
-    # SpO2 decreases when smoke increases
+ 
     spo2 = random.randint(
         max(85, 100 - environment["smoke"] // 5),
         100
     )
 
 
-    # Air tank consumption simulation
+ 
     air_tank = random.randint(
         20,
         100
@@ -123,9 +116,9 @@ def generate_sensor_data(zone, environment):
 
 
 
-# =====================================================
+
 # EDGE LOCAL RISK ENGINE
-# =====================================================
+
 
 def calculate_local_risk(sensor_data):
 
@@ -203,9 +196,8 @@ def calculate_local_risk(sensor_data):
 
 
 
-# =====================================================
 # CREATE FIREFIGHTER
-# =====================================================
+
 
 firefighter1 = Firefighter(
 
@@ -222,10 +214,6 @@ firefighter1 = Firefighter(
 
 
 
-# =====================================================
-# MAIN SIMULATION LOOP
-# =====================================================
-
 
 while True:
 
@@ -236,7 +224,7 @@ while True:
     environment = building[zone]
 
 
-    # Edge collects sensor data
+
 
     sensors = generate_sensor_data(
 
@@ -247,7 +235,7 @@ while True:
     )
 
 
-    # Edge calculates local risk
+    
 
     risk, status = calculate_local_risk(
 

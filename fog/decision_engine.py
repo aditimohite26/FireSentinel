@@ -1,6 +1,3 @@
-# ==========================================
-# FOG DECISION ENGINE
-# ==========================================
 
 
 def analyse_firefighter(data):
@@ -40,9 +37,6 @@ def analyse_firefighter(data):
 
 
 
-    # ==================================
-    # Mission Completed
-    # ==================================
 
     if mission_status == "MISSION_COMPLETED":
 
@@ -61,9 +55,6 @@ def analyse_firefighter(data):
 
 
 
-    # ==================================
-    # Evacuated
-    # ==================================
 
     elif mission_status == "EVACUATED":
 
@@ -81,10 +72,6 @@ def analyse_firefighter(data):
         )
 
 
-
-    # ==================================
-    # Fall Detection
-    # ==================================
 
     elif event == "FALL_DETECTED":
 
@@ -108,10 +95,6 @@ def analyse_firefighter(data):
 
 
 
-    # ==================================
-    # Returning To Exit
-    # ==================================
-
     elif (
         mission_status == "RETURNING"
         or returning
@@ -132,9 +115,6 @@ def analyse_firefighter(data):
 
 
 
-    # ==================================
-    # High Risk
-    # ==================================
 
     elif risk >= 75:
 
@@ -171,10 +151,6 @@ def analyse_firefighter(data):
         )
 
 
-
-    # ==================================
-    # Sensor-Based Recommendations
-    # ==================================
 
     if (
 
@@ -216,9 +192,6 @@ def analyse_firefighter(data):
 
 
 
-    # ==================================
-    # Return Decision
-    # ==================================
 
     return {
 

@@ -5,21 +5,11 @@ import requests
 app = Flask(__name__)
 
 
-# =====================================
-# AWS API Gateway
-# =====================================
-
 BASE_URL = "https://z6y6y135c7.execute-api.us-east-1.amazonaws.com"
 
 MISSION_URL = BASE_URL + "/missions"
 
 STATUS_URL = BASE_URL + "/status"
-
-
-
-# =====================================
-# Get AWS Data
-# =====================================
 
 
 def get_data(url):
@@ -43,9 +33,9 @@ def get_data(url):
 
 
 
-# =====================================
+
 # Dashboard
-# =====================================
+
 
 
 @app.route("/")
@@ -490,12 +480,6 @@ loadDashboard,
     return render_template_string(html)
 
 
-
-
-
-# =====================================
-# Backend API
-# =====================================
 
 
 @app.route("/data")

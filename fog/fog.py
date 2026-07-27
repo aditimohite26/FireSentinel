@@ -12,19 +12,10 @@ from cloud_connector import (
 )
 
 
-# =====================================================
-# FLASK APP
-# =====================================================
 
 app = Flask(__name__)
 
 
-
-# =====================================================
-# FOG MEMORY
-# =====================================================
-
-# Pre-registered mission team
 
 firefighters = {
 
@@ -67,7 +58,7 @@ firefighters = {
 
 
 
-# Mission tracking
+
 
 MISSION_ID = (
     "MISSION_" +
@@ -79,9 +70,6 @@ mission_completed_sent = False
 
 
 
-# =====================================================
-# SORT FIREFIGHTERS
-# =====================================================
 
 def sort_firefighters():
 
@@ -98,9 +86,6 @@ def sort_firefighters():
 
 
 
-# =====================================================
-# MISSION COMPLETION CHECK
-# =====================================================
 
 def check_mission_completion(summary):
 
@@ -141,9 +126,6 @@ def check_mission_completion(summary):
 
 
 
-# =====================================================
-# RECEIVE DATA FROM EDGE
-# =====================================================
 
 @app.route(
     "/receive",
@@ -178,9 +160,7 @@ def receive():
 
 
 
-    # ---------------------------------
-    # Fog Decision Engine
-    # ---------------------------------
+  
 
     decision = analyse_firefighter(data)
 
@@ -190,7 +170,7 @@ def receive():
 
 
 
-    # Update registered firefighter
+    
 
     firefighters[firefighter_id] = decision
 
@@ -200,9 +180,6 @@ def receive():
 
 
 
-    # ---------------------------------
-    # Console Sensor View
-    # ---------------------------------
 
     print(
         "\n================ SENSOR DATA ================"
@@ -247,9 +224,6 @@ def receive():
 
 
 
-    # ---------------------------------
-    # Fog Decision
-    # ---------------------------------
 
     print(
         "\n================ FOG DECISION ================"
@@ -277,17 +251,12 @@ def receive():
 
 
 
-    # ---------------------------------
-    # Upload Live Status
-    # ---------------------------------
 
     send_status(decision)
 
 
 
-    # ---------------------------------
-    # Mission Summary
-    # ---------------------------------
+ 
 
     summary = create_summary(
         firefighters
@@ -324,9 +293,6 @@ def receive():
 
 
 
-# =====================================================
-# STATUS API
-# =====================================================
 
 @app.route(
     "/status",
@@ -343,9 +309,6 @@ def status():
 
 
 
-# =====================================================
-# SUMMARY API
-# =====================================================
 
 @app.route(
     "/summary",
@@ -366,9 +329,6 @@ def summary():
 
 
 
-# =====================================================
-# START FOG NODE
-# =====================================================
 
 if __name__ == "__main__":
 
